@@ -1,0 +1,84 @@
+export type VideoType = "youtube" | "facebook";
+
+export type AccentColor = "royal" | "navy" | "leaf" | "gold" | "petrol" | "steel";
+
+export interface ServiceTime {
+  label: string;
+  day: string;
+  time: string;
+}
+
+export interface Sermon {
+  _id: string;
+  title: string;
+  date: string;
+  speaker?: string;
+  scripture?: string;
+  series?: string;
+  description?: string;
+  videoType: VideoType;
+  videoUrl: string;
+  thumbnailUrl?: string;
+}
+
+export interface Post {
+  _id: string;
+  title: string;
+  date: string;
+  type: "evento" | "noticia";
+  location?: string;
+  excerpt?: string;
+  body?: string;
+  imageUrl?: string;
+  accent?: AccentColor;
+}
+
+export interface Ministry {
+  _id: string;
+  name: string;
+  description: string;
+  schedule?: string;
+  leader?: string;
+  ageGroup?: string;
+  accent?: AccentColor;
+  imageUrl?: string;
+}
+
+export interface SiteSettings {
+  name: string;
+  shortName: string;
+  tagline?: string;
+  instagram?: string;
+  facebook?: string;
+  youtube?: string;
+  email?: string;
+  phone?: string;
+  address?: string;
+  serviceTimes: ServiceTime[];
+}
+
+export interface Belief {
+  title: string;
+  description: string;
+}
+
+export interface AboutPage {
+  mission: string;
+  story: string;
+  values: Belief[];
+  beliefs: Belief[];
+}
+
+export interface ExpectationItem {
+  title: string;
+  description: string;
+}
+
+export interface VisitInfo {
+  address: string;
+  mapEmbedUrl?: string;
+  mapLinkUrl?: string;
+  serviceTimes: ServiceTime[];
+  whatToExpect: ExpectationItem[];
+  parkingInfo?: string;
+}
