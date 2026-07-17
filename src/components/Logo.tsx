@@ -16,14 +16,14 @@ export function Monogram({
     <span
       aria-hidden="true"
       className={clsx(
-        "inline-grid grid-cols-2 gap-x-1 gap-y-0 font-display font-black leading-[0.82]",
+        "inline-grid w-fit grid-cols-2 place-items-center gap-x-0.1 gap-y-0 font-display font-black leading-[0.82]",
         color,
         className
       )}
     >
       <span>A</span>
-      <span>M</span>
-      <span>C</span>
+      <span className="inline-block -rotate-90">M</span>
+      <span className="inline-block rotate-90">C</span>
       <span>U</span>
     </span>
   );
