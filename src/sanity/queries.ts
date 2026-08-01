@@ -66,6 +66,33 @@ export const postsQuery = groq`
   }
 `;
 
+export const smallGroupsQuery = groq`
+  *[_type == "smallGroup" && active != false] | order(order asc, name asc){
+    "_id": _id,
+    name,
+    type,
+    leaders,
+    schedule,
+    format,
+    description,
+    leaderEmail,
+    order
+  }
+`;
+
+export const smallGroupByIdQuery = groq`
+  *[_type == "smallGroup" && _id == $id && active != false][0]{
+    "_id": _id,
+    name,
+    type,
+    leaders,
+    schedule,
+    format,
+    description,
+    leaderEmail
+  }
+`;
+
 export const visitInfoQuery = groq`
   *[_type == "visitInfo"][0]{
     address,

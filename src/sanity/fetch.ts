@@ -4,6 +4,7 @@ import type {
   Post,
   Sermon,
   SiteSettings,
+  SmallGroup,
   VisitInfo,
 } from "@/data/types";
 import {
@@ -12,6 +13,7 @@ import {
   seedPosts,
   seedSermons,
   seedSiteSettings,
+  seedSmallGroups,
   seedVisitInfo,
 } from "@/data/seed";
 import { client } from "./client";
@@ -21,6 +23,8 @@ import {
   postsQuery,
   sermonsQuery,
   siteSettingsQuery,
+  smallGroupByIdQuery,
+  smallGroupsQuery,
   visitInfoQuery,
 } from "./queries";
 
@@ -68,4 +72,25 @@ export function getPosts(): Promise<Post[]> {
 
 export function getVisitInfo(): Promise<VisitInfo> {
   return load<VisitInfo>(visitInfoQuery, seedVisitInfo);
+}
+
+export function getSmallGroups(): Promise<SmallGroup[]> {
+  return load<SmallGroup[]>(smallGroupsQuery, seedSmallGroups);
+}
+
+export async function getSmallGroupById(id: string): Promise<SmallGroup | null> {
+  if (!client) {
+    return seedSmallGroups.find((g) => g._id === id) ?? null;
+  }
+  try {
+    const data = await client.fetch<SmallGroup | null>(
+      smallGroupByIdQuery,
+      { id },
+      isDev ? { cache: "no-store" } : { next: { revalidate: REVALIDATE } }
+    );
+    return data ?? null;
+  } catch (error) {
+    console.error("Error al consultar grupo pequeño:", error);
+    return seedSmallGroups.find((g) => g._id === id) ?? null;
+  }
 }

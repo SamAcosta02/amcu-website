@@ -3,6 +3,7 @@ import { siteSettings } from "./siteSettings";
 import { sermon } from "./sermon";
 import { post } from "./post";
 import { ministry } from "./ministry";
+import { smallGroup } from "./smallGroup";
 import { aboutPage } from "./aboutPage";
 import { visitInfo } from "./visitInfo";
 
@@ -11,6 +12,7 @@ export const schemaTypes: SchemaTypeDefinition[] = [
   aboutPage,
   visitInfo,
   ministry,
+  smallGroup,
   sermon,
   post,
 ];

@@ -44,6 +44,21 @@ export interface Ministry {
   imageUrl?: string;
 }
 
+export type SmallGroupType = "matrimonios" | "mujeres";
+export type SmallGroupFormat = "presencial" | "online";
+
+export interface SmallGroup {
+  _id: string;
+  name: string;
+  type: SmallGroupType;
+  leaders: string;
+  schedule: string;
+  format: SmallGroupFormat;
+  description?: string;
+  leaderEmail: string;
+  order?: number;
+}
+
 export interface SiteSettings {
   name: string;
   shortName: string;
