@@ -10,14 +10,14 @@ export function SmallGroupCard({
   onJoin: (group: SmallGroup) => void;
 }) {
   return (
-    <article className="border-b border-petrol/10 py-8 first:pt-0 last:border-b-0">
+    <article className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-petrol/5 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg sm:p-7">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div className="flex-1">
           <div className="flex flex-wrap items-start justify-between gap-2">
-            <h3 className="font-display text-xl font-bold text-gold sm:text-2xl">
+            <h3 className="font-display text-xl font-bold text-petrol sm:text-2xl">
               {group.name}
             </h3>
-            <span className="shrink-0 text-xs font-semibold uppercase tracking-wide text-steel/60">
+            <span className="shrink-0 rounded-full bg-cream px-3 py-1 text-xs font-semibold uppercase tracking-wide text-steel/70">
               {typeLabels[group.type]}
             </span>
           </div>

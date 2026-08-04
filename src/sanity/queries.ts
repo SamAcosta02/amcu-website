@@ -5,6 +5,8 @@ export const siteSettingsQuery = groq`
     name,
     shortName,
     tagline,
+    "heroVideoUrl": heroVideo.asset->url,
+    "heroPosterUrl": heroPoster.asset->url,
     instagram,
     facebook,
     youtube,
@@ -19,8 +21,9 @@ export const aboutPageQuery = groq`
   *[_type == "aboutPage"][0]{
     mission,
     story,
-    values[]{ title, description },
-    beliefs[]{ title, description }
+    "values": coalesce(values[]{ title, description }, []),
+    "beliefs": coalesce(beliefs[]{ title, description }, []),
+    "pastors": coalesce(pastors[]{ name, role, bio, "imageUrl": image.asset->url }, [])
   }
 `;
 
@@ -57,6 +60,7 @@ export const postsQuery = groq`
     "_id": _id,
     title,
     date,
+    endDate,
     type,
     location,
     excerpt,

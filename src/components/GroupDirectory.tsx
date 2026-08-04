@@ -54,7 +54,7 @@ export function GroupDirectory({ groups }: { groups: SmallGroup[] }) {
       </div>
 
       {filtered.length > 0 ? (
-        <div className="mt-6">
+        <div className="mt-6 space-y-4">
           {filtered.map((group) => (
             <SmallGroupCard
               key={group._id}

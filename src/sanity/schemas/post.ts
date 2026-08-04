@@ -35,10 +35,27 @@ export const post = defineType({
     }),
     defineField({
       name: "date",
-      title: "Fecha",
+      title: "Fecha (inicio)",
       type: "date",
       validation: (rule) => rule.required(),
       options: { dateFormat: "DD/MM/YYYY" },
+    }),
+    defineField({
+      name: "endDate",
+      title: "Fecha de fin (opcional)",
+      type: "date",
+      description:
+        "Solo para eventos de varios días. Déjalo vacío si es de un solo día.",
+      options: { dateFormat: "DD/MM/YYYY" },
+      validation: (rule) =>
+        rule.custom((endDate, context) => {
+          const start = (context.document as { date?: string } | undefined)
+            ?.date;
+          if (!endDate || !start) return true;
+          return endDate >= start
+            ? true
+            : "La fecha de fin debe ser igual o posterior a la fecha de inicio.";
+        }),
     }),
     defineField({ name: "location", title: "Lugar", type: "string" }),
     defineField({

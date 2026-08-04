@@ -24,6 +24,22 @@ export const siteSettings = defineType({
       type: "string",
       description: "Una frase corta que describe a la iglesia.",
     }),
+    defineField({
+      name: "heroVideo",
+      title: "Video de fondo del hero",
+      type: "file",
+      description:
+        "Video corto en bucle (MP4 recomendado, sin audio) para el fondo del hero. Si se deja vacío, se usa la imagen de respaldo o el degradado de marca.",
+      options: { accept: "video/mp4,video/webm" },
+    }),
+    defineField({
+      name: "heroPoster",
+      title: "Imagen de respaldo del hero (poster)",
+      type: "image",
+      description:
+        "Se muestra mientras carga el video o si no hay video configurado.",
+      options: { hotspot: true },
+    }),
     defineField({ name: "instagram", title: "Instagram (URL)", type: "url" }),
     defineField({ name: "facebook", title: "Facebook (URL)", type: "url" }),
     defineField({ name: "youtube", title: "YouTube (URL)", type: "url" }),

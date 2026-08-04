@@ -88,6 +88,18 @@ export const seedAboutPage: AboutPage = {
         "Creemos que somos una familia llamada a reunirnos, crecer juntos y servir a los demás.",
     },
   ],
+  pastors: [
+    {
+      name: "Nombres de los pastores",
+      role: "Pastores fundadores",
+      bio: "Agrega aquí una breve reseña de los pastores fundadores: cómo comenzó la iglesia, su llamado y su visión para Amistad Cumbres.",
+    },
+    {
+      name: "Nombres de los pastores",
+      role: "Pastores principales",
+      bio: "Agrega aquí una breve reseña de los pastores principales: su rol actual, su corazón por la iglesia y su familia.",
+    },
+  ],
 };
 
 export const seedMinistries: Ministry[] = [
@@ -231,6 +243,7 @@ export const seedPosts: Post[] = [
     _id: "post-crece",
     title: "CRECE: Doctrinas Fundamentales y Manejo del Alma",
     date: "2026-06-20",
+    endDate: "2026-06-27",
     type: "evento",
     location: "Auditorio AMCU",
     excerpt:

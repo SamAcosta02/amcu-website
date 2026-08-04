@@ -25,6 +25,7 @@ export interface Post {
   _id: string;
   title: string;
   date: string;
+  endDate?: string;
   type: "evento" | "noticia";
   location?: string;
   excerpt?: string;
@@ -63,6 +64,8 @@ export interface SiteSettings {
   name: string;
   shortName: string;
   tagline?: string;
+  heroVideoUrl?: string;
+  heroPosterUrl?: string;
   instagram?: string;
   facebook?: string;
   youtube?: string;
@@ -77,11 +80,19 @@ export interface Belief {
   description: string;
 }
 
+export interface Pastor {
+  name: string;
+  role?: string;
+  bio?: string;
+  imageUrl?: string;
+}
+
 export interface AboutPage {
   mission: string;
   story: string;
   values: Belief[];
   beliefs: Belief[];
+  pastors: Pastor[];
 }
 
 export interface ExpectationItem {
