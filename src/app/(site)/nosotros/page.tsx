@@ -33,6 +33,45 @@ export default async function NosotrosPage() {
         </div>
       </Section>
 
+      {/* Pastores */}
+      {about.pastors?.length ? (
+        <Section className="bg-white">
+          <SectionHeading
+            eyebrow="Liderazgo"
+            title="Nuestros pastores"
+            align="center"
+          />
+          <div className="mx-auto mt-12 grid max-w-5xl gap-10 sm:grid-cols-2">
+            {about.pastors.map((pastor, index) => (
+              <div key={index} className="flex flex-col">
+                <div className="aspect-[4/3] overflow-hidden rounded-2xl bg-gradient-to-br from-petrol to-steel">
+                  {pastor.imageUrl && (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={pastor.imageUrl}
+                      alt={pastor.name}
+                      className="h-full w-full object-cover"
+                      loading="lazy"
+                    />
+                  )}
+                </div>
+                <h3 className="mt-6 font-display text-2xl font-bold text-petrol">
+                  {pastor.name}
+                </h3>
+                {pastor.role && (
+                  <p className="mt-1 font-display text-sm font-bold uppercase tracking-wide text-steel">
+                    {pastor.role}
+                  </p>
+                )}
+                {pastor.bio && (
+                  <p className="mt-4 leading-relaxed text-steel">{pastor.bio}</p>
+                )}
+              </div>
+            ))}
+          </div>
+        </Section>
+      ) : null}
+
       {/* Valores */}
       {about.values.length > 0 && (
         <Section className="bg-white">

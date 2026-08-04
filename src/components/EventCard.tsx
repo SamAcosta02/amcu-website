@@ -1,5 +1,5 @@
 import type { Post } from "@/data/types";
-import { formatDateEs } from "@/lib/format";
+import { formatDateRangeEs } from "@/lib/format";
 import { getAccent } from "@/lib/accents";
 import { CalendarIcon, LocationIcon } from "./icons";
 import { clsx } from "@/lib/clsx";
@@ -37,7 +37,7 @@ export function EventCard({ post }: { post: Post }) {
         <div className="mt-4 space-y-1.5 pt-3 text-sm text-steel/80">
           <p className="flex items-center gap-2">
             <CalendarIcon className={clsx("h-4 w-4", accent.text)} />
-            {formatDateEs(post.date)}
+            {formatDateRangeEs(post.date, post.endDate)}
           </p>
           {post.location && (
             <p className="flex items-center gap-2">

@@ -3,29 +3,54 @@ import { Button } from "./Button";
 import { Monogram } from "./Logo";
 
 /**
- * Hero a pantalla con fondo degradado (estilo de marca AMCU).
- * Si se agrega una foto en /public/photos/worship.jpg se usa como fondo.
+ * Hero a pantalla con video de fondo (estilo de marca AMCU).
+ *
+ * - `backgroundVideo`: URL del video de fondo (se administra desde Sanity). Si no
+ *   hay video, se muestra el `backgroundImage` como poster y, en su defecto, el
+ *   degradado de marca, así que el hero nunca se ve roto.
+ * - `backgroundImage`: imagen de respaldo (poster) mientras carga o si no hay video.
  */
 export function Hero({
   tagline,
-  backgroundImage = "/photos/worship.jpg",
+  backgroundVideo,
+  backgroundImage,
 }: {
   tagline?: string;
+  backgroundVideo?: string;
   backgroundImage?: string;
 }) {
   return (
     <section className="relative isolate overflow-hidden bg-petrol">
-      {/* Foto opcional de fondo (cae al degradado si no existe) */}
-      <div
-        className="absolute inset-0 bg-cover bg-center opacity-30"
-        style={{ backgroundImage: `url(${backgroundImage})` }}
-        aria-hidden="true"
-      />
+      {/* Degradado de marca de respaldo (visible si no carga el video) */}
       <div
         className="absolute inset-0 bg-gradient-to-br from-petrol via-petrol to-steel-dark"
         aria-hidden="true"
-        style={{ mixBlendMode: "multiply" }}
       />
+
+      {/* Video de fondo en bucle, silenciado y sin controles */}
+      <video
+        className="absolute inset-0 h-full w-full object-cover"
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="auto"
+        poster={backgroundImage}
+        aria-hidden="true"
+      >
+        {backgroundVideo && <source src={backgroundVideo} type="video/mp4" />}
+      </video>
+
+      {/* Oscurecido general para legibilidad del texto */}
+      <div className="absolute inset-0 bg-petrol/30" aria-hidden="true" />
+
+      {/* Degradado oscuro que sube desde abajo */}
+      <div
+        className="absolute inset-0 bg-gradient-to-t from-petrol via-petrol/40 to-transparent"
+        aria-hidden="true"
+      />
+
+      {/* Halo dorado decorativo */}
       <div
         className="absolute -right-24 top-1/2 h-[28rem] w-[28rem] -translate-y-1/2 rounded-full bg-gold/10 blur-3xl"
         aria-hidden="true"

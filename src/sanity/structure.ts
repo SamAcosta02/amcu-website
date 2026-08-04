@@ -20,12 +20,13 @@ export const structure: StructureResolver = (S) =>
         .child(S.document().schemaType("visitInfo").documentId("visitInfo")),
       S.divider(),
       S.documentTypeListItem("ministry").title("Ministerios"),
+      S.documentTypeListItem("smallGroup").title("Grupos Pequeños"),
       S.documentTypeListItem("sermon").title("Prédicas"),
       S.documentTypeListItem("post").title("Eventos / Noticias"),
       S.divider(),
       ...S.documentTypeListItems().filter(
         (item) =>
-          ![...singletons, "ministry", "sermon", "post"].includes(
+          ![...singletons, "ministry", "smallGroup", "sermon", "post"].includes(
             item.getId() ?? ""
           )
       ),

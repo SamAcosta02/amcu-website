@@ -6,12 +6,16 @@ import { usePathname } from "next/navigation";
 import { Logo } from "./Logo";
 import { Container } from "./Container";
 import { clsx } from "@/lib/clsx";
+import {
+  NavDropdown,
+  MobileNavSection,
+  siguientePasoLinks,
+} from "./NavDropdown";
 
 const navLinks = [
   { href: "/", label: "Inicio" },
   { href: "/nosotros", label: "Nosotros" },
   { href: "/predicas", label: "Prédicas" },
-  { href: "/ministerios", label: "Ministerios" },
   { href: "/visita", label: "Visítanos" },
 ];
 
@@ -28,11 +32,27 @@ export function Header() {
           </Link>
 
           <nav className="hidden items-center gap-8 md:flex">
-            {navLinks.map((link) => {
+            {navLinks.slice(0, 3).map((link) => {
               const active =
                 link.href === "/"
                   ? pathname === "/"
                   : pathname.startsWith(link.href);
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className={clsx(
+                    "font-display text-sm font-semibold uppercase tracking-wide transition-colors",
+                    active ? "text-cream" : "text-cream/70 hover:text-cream"
+                  )}
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
+            <NavDropdown label="Siguiente paso" items={siguientePasoLinks} />
+            {navLinks.slice(3).map((link) => {
+              const active = pathname.startsWith(link.href);
               return (
                 <Link
                   key={link.href}
@@ -82,12 +102,27 @@ export function Header() {
       <div
         className={clsx(
           "overflow-hidden border-t border-cream/10 bg-petrol transition-[max-height] duration-300 md:hidden",
-          open ? "max-h-96" : "max-h-0"
+          open ? "max-h-[28rem]" : "max-h-0"
         )}
       >
         <Container>
           <nav className="flex flex-col gap-1 py-4">
-            {navLinks.map((link) => (
+            {navLinks.slice(0, 3).map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                onClick={() => setOpen(false)}
+                className="rounded-lg px-3 py-3 font-display text-sm font-semibold uppercase tracking-wide text-cream/80 hover:bg-cream/10 hover:text-cream"
+              >
+                {link.label}
+              </Link>
+            ))}
+            <MobileNavSection
+              label="Siguiente paso"
+              items={siguientePasoLinks}
+              onNavigate={() => setOpen(false)}
+            />
+            {navLinks.slice(3).map((link) => (
               <Link
                 key={link.href}
                 href={link.href}

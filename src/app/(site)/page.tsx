@@ -16,6 +16,7 @@ import {
   getSiteSettings,
 } from "@/sanity/fetch";
 import { formatDateEs } from "@/lib/format";
+import { upcomingPosts } from "@/lib/events";
 
 export default async function HomePage() {
   const [settings, posts, sermons, ministries] = await Promise.all([
@@ -26,12 +27,16 @@ export default async function HomePage() {
   ]);
 
   const featuredSermon = sermons[0];
-  const upcomingPosts = posts.slice(0, 3);
+  const visiblePosts = upcomingPosts(posts).slice(0, 3);
   const featuredMinistries = ministries.slice(0, 3);
 
   return (
     <>
-      <Hero tagline={settings.tagline} />
+      <Hero
+        tagline={settings.tagline}
+        backgroundVideo={settings.heroVideoUrl ?? undefined}
+        backgroundImage={settings.heroPosterUrl ?? undefined}
+      />
 
       {/* Bienvenida */}
       <Section className="bg-cream">
@@ -74,7 +79,7 @@ export default async function HomePage() {
       </Section>
 
       {/* Qué está pasando */}
-      {upcomingPosts.length > 0 && (
+      {visiblePosts.length > 0 && (
         <Section className="bg-cream">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <SectionHeading
@@ -83,7 +88,7 @@ export default async function HomePage() {
             />
           </div>
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {upcomingPosts.map((post) => (
+            {visiblePosts.map((post) => (
               <EventCard key={post._id} post={post} />
             ))}
           </div>
